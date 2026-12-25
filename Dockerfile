@@ -1,25 +1,15 @@
-FROM ubuntu:22.04
+FROM osrf/ros:humble-desktop-full
 
 ARG DEBIAN_FRONTEND=noninteractive
 
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
 
-RUN apt-get update && apt-get install -y locales curl software-properties-common && \
-    locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF-8
-ENV LANG=en_US.UTF-8
-
-# ROS 2 Humble (official) and ROS Noetic (community PPA, prebuilt for Jammy)
-RUN curl -fsSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
-        -o /usr/share/keyrings/ros-archive-keyring.gpg && \
-    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu jammy main" \
-        > /etc/apt/sources.list.d/ros2.list && \
+# ROS Noetic from a community PPA, prebuilt for Jammy
+RUN apt-get update && apt-get install -y software-properties-common && \
     add-apt-repository -y ppa:ros-for-jammy/noetic
 
 RUN apt-get update && apt-get install -y \
-        ros-humble-desktop-full \
-        ros-dev-tools
-
-RUN apt-get update && apt-get install -y \
+        ros-dev-tools \
         ros-noetic-desktop-full \
         ros-noetic-control-msgs \
         ros-noetic-control-toolbox \
