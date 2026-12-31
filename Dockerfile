@@ -51,4 +51,8 @@ RUN git init -q /tmp/ws/src/ros1_bridge && cd /tmp/ws/src/ros1_bridge && \
         --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF && \
     rm -rf /tmp/ws
 
+# The colcon build above rewrites Humble's setup files to chain Noetic.
+# Restore the originals so sourcing Humble gives Humble only.
+RUN apt-get update && apt-get install --reinstall -y ros-humble-ros-workspace
+
 CMD ["bash"]
